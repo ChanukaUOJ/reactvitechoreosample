@@ -1,16 +1,32 @@
-# React + Vite
+# How to deploy React + Vite application in Choreo by WSO2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project guide you to deploy React(vite) application in Choreo platform which offers many services and works as an Internal Developer Platform to make your life easy.
 
-Currently, two official plugins are available:
+### Clone this project and setup it localy
+make sure to run "npm run build" which makes the static content for your application. Once you execute the command in the terminal the output will be stored in a 'dist' folder. This is the folder where we should map our static files in the docker container inside the choreo. So the choreo will take care of the rest of the things to run our application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### How to make configurations?
+If the project has some variable inside .env files. choreo doesn't support to take the data from .env file. so we should provide those data through window configs. So if you use any API key or any other variable kind of thing through .env, make sure to take those from windows configs.
 
-## React Compiler
+```
+##This is how you add your configurations in choreo platform when deploying.
+    window.configs = {
+        apiUrl: "<paste your service url here>"
+    }
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+##This is how you should access it at the code level in your project. (where you use the configs)
+const apiUrl: window?.configs?.apiUrl ? window.configs.apiUrl : "//localhost:8081"
 
-## Expanding the ESLint configuration
+So this uses the apiUrl from the window configs if you provided, otherwise it redirect to the localhost:8081 where you run your local service.
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+You can add more in the window configs if you have more URLs or variables.
+
+By this way you can configure the variables through windows configs.
+
+Notice: Make sure to make a config.js file inside the public folder and link that inside script tags in the index.html 
+```<script src="config.js"></script>```
+No need to put /public/config.js since choreo can identify the public folder.
+
